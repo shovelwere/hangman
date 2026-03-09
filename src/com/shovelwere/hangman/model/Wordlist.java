@@ -1,5 +1,8 @@
+package com.shovelwere.hangman.model;
+
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class Wordlist {
     private Wordlist(){}
@@ -55,6 +58,6 @@ public class Wordlist {
     );
 
     public static String getRandomWord(){
-        return words.get((int) (Math.random() * words.size()));
+        return words.get(ThreadLocalRandom.current().nextInt(words.size()));
     }
 }

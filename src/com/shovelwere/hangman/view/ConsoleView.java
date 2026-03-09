@@ -1,9 +1,11 @@
-import java.util.ArrayDeque;
+package com.shovelwere.hangman.view;
+
+import com.shovelwere.hangman.model.enums.GameState;
+
 import java.util.Arrays;
-import java.util.Deque;
 import java.util.List;
 
-public class UI {
+public class ConsoleView {
     public static final String LOGO = """
              _                                            \s
             | |                                           \s
@@ -15,7 +17,6 @@ public class UI {
                                |___/
             """;
 
-    public static final Deque<String> HANGMAN_PICS_DEQUE = new ArrayDeque<>();
     private static final List<String> HANGMAN_PICS_LIST = Arrays.asList(
             """
                +---+
@@ -86,16 +87,37 @@ public class UI {
     );
 
 
-    static void fillHangmanPics(){
-        HANGMAN_PICS_DEQUE.addAll(HANGMAN_PICS_LIST);
+    public void renderHangman(int lives){
+        System.out.println(HANGMAN_PICS_LIST.get(6 - lives));
     }
 
-    public static void printNextPic(){
-        System.out.println(HANGMAN_PICS_DEQUE.getFirst());
+    public void renderLives(int lives){
+        System.out.println("=".repeat(20) + lives + "/6 LIVES LEFT" + "=".repeat(20));
     }
 
-    public static void printLogo(){
+    public void renderLogo(){
         System.out.println(LOGO);
+    }
+
+    public void renderGameOver(GameState state, String secretWord){
+        if (state == GameState.WON){
+            System.out.println(secretWord);
+            System.out.println("You guessed the word!");
+        }else{
+            System.out.println("You lost! The secret word was: " + secretWord);
+        }
+    }
+
+    public void renderMessage(String message){
+        if (message != null) System.out.println(message);
+    }
+
+    public void renderPromptMaskedWord(String masked){
+        System.out.println("Word to guess: " + masked);
+    }
+
+    public void renderAskInput(){
+        System.out.print("Guess a letter: ");
     }
 
 }
